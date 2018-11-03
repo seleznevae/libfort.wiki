@@ -40,3 +40,30 @@ ft_destroy_table(table);
 | 3 | Verstappen                   | 1:26.469 | 220.782   |
 +---+------------------------------+----------+-----------+
 ```
+
+List of all possible cell options:
+
+| Option                   | Description                    | Possible values         |
+| ------------------------ |--------------------------------| ------------------------|
+| FT_COPT_MIN_WIDTH        | Minimum width                  | Non negative int        |
+| FT_COPT_TEXT_ALIGN       | Text alignment                 | `enum ft_text_alignment`|
+| FT_COPT_TOP_PADDING      | Top padding for cell content   | Non negative int        |
+| FT_COPT_BOTTOM_PADDING   | Bottom padding for cell content| Non negative int        |
+| FT_COPT_LEFT_PADDING     | Left padding for cell content  | Non negative int        |
+| FT_COPT_EMPTY_STR_HEIGHT | Right padding for cell content | Non negative int        |
+| FT_COPT_ROW_TYPE         | Row type                       | `enum ft_row_type`      |
+
+where
+```C
+enum ft_text_alignment {
+    FT_ALIGNED_LEFT = 0,     /**< Align left */
+    FT_ALIGNED_CENTER,       /**< Align center */
+    FT_ALIGNED_RIGHT         /**< Align right */
+};
+
+enum ft_row_type {
+    FT_ROW_COMMON = 0,      /**< Common row */
+    FT_ROW_HEADER           /**< Header row */
+};
+```
+
