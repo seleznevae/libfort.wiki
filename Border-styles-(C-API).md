@@ -1,5 +1,5 @@
 **libfort** has a number of builtin border styles.
-To change border style of **libfort** tables one can use  **ft_set_default_border_style**, **ft_set_border_style** functions:
+To change border style of **libfort** tables one can use  `ft_set_default_border_style`, `ft_set_border_style` functions:
 ```C
 /* Change border style of all libfort tables that will be created */
 int ft_set_default_border_style(const struct ft_border_style *style);
