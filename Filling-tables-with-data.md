@@ -1,7 +1,9 @@
 # Filling tables with data
 There are a lot of functions that can be used to fill tables with data.
 All write functions are grouped in pairs (**_function_**, **_function_ln_**), where **function** writes data to a group of consecutive cells, **funciton_ln** does the same and moves _current-cell_ pointer to the first cell of the next row(line).
-## C API
+- [C API](#CAPI)
+- [C++ API](#CPPAPI)
+## C API <a name="CAPI"></a>
 ### ft_write, ft_write_ln
 **ft_write, ft_write_ln** macros can be used to write an arbitrary number of strings to the table cells.
 ```C
@@ -126,7 +128,7 @@ Output:
 ```
 
 
-## C++ API
+## C++ API <a name="CPPAPI"></a>
 ### operator <<
  This operator (<<) applied to a **libfort** table is known as insertion operator. It inserts string to the table cell. Internally **libfort** converts argument to a string using **std::stringstream**. If you want to insert argument of some custom type in a table you should overload **std::stringstream::operator<<**.
 ```CPP
