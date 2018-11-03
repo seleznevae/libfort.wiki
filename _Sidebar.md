@@ -1,7 +1,7 @@
-- Home
+- [Home](https://github.com/seleznevae/libfort/wiki)
 - C API
-  - a1
-  - a2
+  - [Border styles](https://github.com/seleznevae/libfort/wiki/Border-styles)
+  - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data)
 - C++ API
   - aa1
   - aa2
