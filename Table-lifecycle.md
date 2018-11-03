@@ -1,9 +1,9 @@
 The common **libfort table** life cycle:
-- create a table (**ft_create_table**);
-- fill it with data (**ft_write_ln, fr_ptrintf_ln, ft_row_write, ...**);
-- modify basic table appearance (**ft_set_cell_option, ft_set_border_style ...**)
-- convert table to string representation (**ft_to_string**) and print it;
-- destroy the table (**ft_destroy_table**).
+- create a table (`ft_create_table`);
+- fill it with data (`ft_write_ln, fr_ptrintf_ln, ft_row_write, ...`);
+- modify basic table appearance (`ft_set_cell_option, ft_set_border_style ...`)
+- convert table to string representation (`ft_to_string`) and print it;
+- destroy the table (`ft_destroy_table`).
 
 Here is a simple example:
 
