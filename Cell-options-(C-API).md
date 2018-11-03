@@ -7,7 +7,7 @@ int ft_set_default_cell_option(uint32_t option, int value);
 /* Change cell options for the particular table */
 int ft_set_cell_option(ft_table_t *table, size_t row, size_t col, uint32_t option, int value);
 ```
-To change cell options for all cells in the row, in the column or for the whole table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
+To change cell options for all cells in the row, in the column or for the entire table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
 
 | Example                                                               | Use case                               |
 | --------------------------------------------------------------------- |:--------------------------------------:|
