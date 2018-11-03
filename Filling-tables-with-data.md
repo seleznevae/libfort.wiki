@@ -1,4 +1,3 @@
-# Filling tables with data
 At each moment of time a **libfort** table has a current cell - cell to which data will be written in the next write operation.
 Functions **ft_set_cur_cell** and **ft_ln** can be used to change current cell:
 ```C
