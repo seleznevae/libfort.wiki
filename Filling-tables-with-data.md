@@ -173,3 +173,62 @@ Output:
 | 3 | Verstappen | 1:26.469 | 220.782   |
 +---+------------+----------+-----------+
 ```
+
+### write, write_ln
+**write, write_ln** write an arbitrary number of string arguments to the table cells.
+```CPP
+fort::Table table;                                       
+table << fort::header;                                   
+table.write_ln("N", "Driver", "Time", "Avg Speed");      
+table.write_ln("1", "Ricciardo", "1:25.945", "47.362");  
+table.write_ln("2", "Hamilton", "1:26.373", "35.02");    
+table.write_ln("3", "Verstappen", "1:26.469", "29.78");  
+                                                         
+std::cout << table.to_string() << std::endl;    
+```
+Output:
+```text
++---+------------+----------+-----------+
+| N | Driver     | Time     | Avg Speed |
++---+------------+----------+-----------+
+| 1 | Ricciardo  | 1:25.945 | 222.128   |
+| 2 | Hamilton   | 1:26.373 | 221.027   |
+| 3 | Verstappen | 1:26.469 | 220.782   |
++---+------------+----------+-----------+
+```         
+
+
+
+### row_write, row_write_ln
+**row_write, row_write_ln** write data from a container determined by a pair of iterators.
+```C++
+template <typename InputIt>
+bool row_write(InputIt first, InputIt last);
+template <typename InputIt>
+bool row_write_ln(InputIt first, InputIt last);
+```
+```C++
+fort::Table table;                                                                  
+table << fort::header;                                                              
+std::vector<std::string> header = {"N", "Driver", "Time", "Avg Speed"};             
+std::list<std::string> line_1 = {"1", "Ricciardo", "1:25.945", "47.362"};           
+std::initializer_list<std::string> line_2 = {"2", "Hamilton", "1:26.373", "35.02"}; 
+std::deque<std::string> line_3 = {"3", "Verstappen", "1:26.469", "29.78"};          
+                                                                                    
+table.row_write_ln(header.begin(), header.end());                                   
+table.row_write_ln(line_1.begin(), line_1.end());                                   
+table.row_write_ln(line_2.begin(), line_2.end());                                   
+table.row_write_ln(line_3.begin(), line_3.end());                                   
+                                                                                    
+std::cout << table.to_string() << std::endl;                                        
+```
+Output:
+```text
++---+------------+----------+-----------+
+| N | Driver     | Time     | Avg Speed |
++---+------------+----------+-----------+
+| 1 | Ricciardo  | 1:25.945 | 222.128   |
+| 2 | Hamilton   | 1:26.373 | 221.027   |
+| 3 | Verstappen | 1:26.469 | 220.782   |
++---+------------+----------+-----------+
+``` 
