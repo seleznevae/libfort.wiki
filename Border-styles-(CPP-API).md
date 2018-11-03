@@ -25,8 +25,6 @@ table << fort::header
     << "5" << "Blade Runner" << "1982" << "8.1" << fort::endr            
     << fort::endr;                                                       
                                                                          
-using fort::CellOption;                                                  
-using fort::TableOption;                                                 
 table.set_cell_text_align(FT_ANY_ROW, 0, fort::TextAlign::Center);       
 table.set_cell_text_align(FT_ANY_ROW, 1, fort::TextAlign::Left);         
                                                                          
