@@ -1,11 +1,10 @@
 At each moment of time a **libfort** table has a current cell - cell to which data will be written in the next write operation.
-Functions **ft_set_cur_cell** and **ft_ln** can be used to change current cell:
-```C
-?????????????????????????????????????????????
+Functions **set_cur_cell** and **operator<<(fort::endr)** can be used to change current cell:
+```CPP
 /* Set current cell to the cell with coordinates (row, col) */
-void set_cur_cell(size_t row, size_t col);
-/* Set current cell to the first cell of the next row(line) */
-void ln(ft_table_t *table);
+void set_cur_cell(size_t row, size_t col)
+/* Set current cell to the first cell of the next row(line)  */
+table << fort::endr;
 ```
 
 There are a lot of functions that can be used to fill tables with data.
