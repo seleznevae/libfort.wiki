@@ -1,10 +1,17 @@
-To change cell options one should use functions **ft_set_cell_option** and **ft_set_default_cell_option**:
+To change cell options one should use functions `ft_set_cell_option` and `ft_set_default_cell_option`:
 ```C
 /* Change cell options for all new tables */
 int ft_set_default_cell_option(uint32_t option, int value);
 /* Change cell options for the particular table */
 int ft_set_cell_option(ft_table_t *table, size_t row, size_t col, uint32_t option, int value);
 ```
+To change cell options for all cells in the row, in the column of for the hole table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
+
+| Example                                                               | Use case                               |
+| --------------------------------------------------------------------- |:--------------------------------------:|
+| `ft_set_cell_option(table, row, FT_ANY_COLUMN, option, value)`        | Set option for all cells in the row    |
+| `ft_set_cell_option(table, FT_ANY_ROW, col, option, value)`           | Set option for all cells in the column |
+| `ft_set_cell_option(table, FT_ANY_ROW, FT_ANY_COLUMN, option, value)` | Set option for all cells in the table  |
 
 Here is a simple example:
 ```C
