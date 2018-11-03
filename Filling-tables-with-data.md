@@ -40,8 +40,8 @@ int ft_printf_ln(ft_table_t *table, const char *fmt, ...);
     ft_write_ln(table, "N", "Driver", "Time", "Avg Speed");
 
     ft_printf_ln(table, "%d|%s|%s|%7.3f", 1, "Ricciardo", "1:25.945", 222.128);
-    ft_printf_ln(table, "%d|%s|%s|%7.3f", 2, "Hamilton", "1:26.373", 221.027);
-    ft_printf_ln(table, "%d|%s|%s|%7.3f", 3, "Verstappen", "1:26.469", 220.782);
+    ft_printf_ln(table, "%d|%s|%s|%d.%d", 2, "Hamilton", "1:26.373", 221, 027);
+    ft_printf_ln(table, "%d|%s|%s|%s.%d", 3, "Verstappen", "1:26.469", "220", 782);
 
     printf("%s\n", ft_to_string(table));
     ft_destroy_table(table);
