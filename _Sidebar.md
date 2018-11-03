@@ -4,4 +4,4 @@
   - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data-(C-API))
 - C++ API
   - [Border styles](https://github.com/seleznevae/libfort/wiki/Border-styles-(CPP-API))
-  - aa2
+  - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data-(CPP-API))
