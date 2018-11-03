@@ -1,6 +1,6 @@
 # Filling tables with data
 There are a lot of functions that can be used to fill tables with data.
-All write functions are grouped in pairs (**function**, **function_ln**), where **function** writes data to a group of consecutive cells, **funciton_ln** does the same and moves _current-cell_ pointer to the first cell of the next row(line).
+All write functions are grouped in pairs (**_function_**, **_function_ln_**), where **function** writes data to a group of consecutive cells, **funciton_ln** does the same and moves _current-cell_ pointer to the first cell of the next row(line).
 ## C API
 ### ft_write, ft_write_ln
 **ft_write, ft_write_ln** macros can be used to write an arbitrary number of strings to the table cells.
