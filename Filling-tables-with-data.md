@@ -1,4 +1,13 @@
 # Filling tables with data
+At each moment of time a **libfort** table has a current cell - cell to which data will be written in the next write operation.
+Functions **ft_set_cur_cell** and **ft_ln** can be used to change current cell:
+```C
+/* Set current cell to the cell with coordinates (row, col) */
+void ft_set_cur_cell(ft_table_t *table, size_t row, size_t col);
+/* Set current cell to the first cell of the next row(line) */
+void ft_ln(ft_table_t *table);
+```
+
 There are a lot of functions that can be used to fill tables with data.
 All write functions are grouped in pairs (**_function_**, **_function_ln_**), where **function** writes data to a group of consecutive cells, **funciton_ln** does the same and moves _current-cell_ pointer to the first cell of the next row(line).
 - [C API](#c-api)
