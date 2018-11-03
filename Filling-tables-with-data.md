@@ -91,3 +91,36 @@ Output:
 | 3 | Verstappen | 1:26.469 | 220.782   |
 +---+------------+----------+-----------+
 ```
+
+### ft_table_write, ft_table_write_ln
+**ft_table_write, ft_table_write_ln** functions provide means to copy string data from the 2D array to the table.
+```C
+int ft_table_write(ft_table_t *table, size_t rows, size_t cols, const char *table_cells[]);
+int ft_table_write_ln(ft_table_t *table, size_t rows, size_t cols, const char *table_cells[]);
+```
+
+```C
+ft_table_t *table = ft_create_table();                                       
+ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);
+                                                                             
+const char *data[4][4] = {                                                   
+    {"N", "Driver", "Time", "Avg Speed"},                                    
+    {"1", "Ricciardo", "1:25.945", "222.128"},                               
+    {"2", "Hamilton", "1:26.373", "221.027"},                                
+    {"3", "Verstappen", "1:26.469", "220.782"}};                             
+                                                                             
+ft_table_write_ln(table, 4, 4, (const char **)data);                         
+                                                                             
+printf("%s\n", ft_to_string(table));                                         
+ft_destroy_table(table);                                                     
+```
+Output:
+```text
++---+------------+----------+-----------+
+| N | Driver     | Time     | Avg Speed |
++---+------------+----------+-----------+
+| 1 | Ricciardo  | 1:25.945 | 222.128   |
+| 2 | Hamilton   | 1:26.373 | 221.027   |
+| 3 | Verstappen | 1:26.469 | 220.782   |
++---+------------+----------+-----------+
+```
