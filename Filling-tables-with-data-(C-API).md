@@ -1,5 +1,5 @@
 At each moment of time a **libfort** table has a current cell - cell to which data will be written in the next write operation.
-Functions **ft_set_cur_cell** and **ft_ln** can be used to change current cell:
+Functions `ft_set_cur_cell` and `ft_ln` can be used to change current cell:
 ```C
 /* Set current cell to the cell with coordinates (row, col) */
 void ft_set_cur_cell(ft_table_t *table, size_t row, size_t col);
@@ -11,7 +11,7 @@ There are a lot of functions that can be used to fill tables with data.
 All write functions are grouped in pairs (**_function_**, **_function_ln_**), where **function** writes data to a group of consecutive cells, **function_ln** does the same and moves _current-cell_ pointer to the first cell of the next row(line).
 
 ### ft_write, ft_write_ln
-**ft_write, ft_write_ln** macros can be used to write an arbitrary number of strings to the table cells.
+`ft_write`, `ft_write_ln` macros can be used to write an arbitrary number of strings to the table cells.
 ```C
     ft_table_t *table = ft_create_table();
     ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);
@@ -36,7 +36,7 @@ Output:
 ```
 
 ### ft_printf, ft_printf_ln
-**ft_printf, ft_printf_ln** functions provide habitual **printf**-like interface.
+`ft_printf`, `ft_printf_ln` functions provide habitual **printf**-like interface.
 ```C
 int ft_printf(ft_table_t *table, const char *fmt, ...);
 int ft_printf_ln(ft_table_t *table, const char *fmt, ...);
@@ -66,7 +66,7 @@ Output:
 ```
 
 ### ft_row_write, ft_row_write_ln
-**ft_row_write, ft_row_write_ln** functions provide means to copy string data from the string arrays to the table.
+`ft_row_write`, `ft_row_write_ln` functions provide means to copy string data from the string arrays to the table.
 ```C
 int ft_row_write(ft_table_t *table, size_t cols, const char *row_cells[]);
 int ft_row_write_ln(ft_table_t *table, size_t cols, const char *row_cells[]);
@@ -101,7 +101,7 @@ Output:
 ```
 
 ### ft_table_write, ft_table_write_ln
-**ft_table_write, ft_table_write_ln** functions provide means to copy string data from the 2D array to the table.
+`ft_table_write`, `ft_table_write_ln` functions provide means to copy string data from the 2D array to the table.
 ```C
 int ft_table_write(ft_table_t *table, size_t rows, size_t cols, const char *table_cells[]);
 int ft_table_write_ln(ft_table_t *table, size_t rows, size_t cols, const char *table_cells[]);
