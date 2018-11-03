@@ -124,3 +124,52 @@ Output:
 | 3 | Verstappen | 1:26.469 | 220.782   |
 +---+------------+----------+-----------+
 ```
+
+
+## C++ API
+### operator <<
+ This operator (<<) applied to a **libfort** table is known as insertion operator. It inserts string to the table cell. Internally **libfort** converts argument to a string using **std::stringstream**. If you want to insert argument of some custom type in a table you should overload **std::stringstream::operator<<**.
+```CPP
+fort::Table table;                                                
+table << fort::header                                             
+    << "N" << "Driver" << "Time" << "Avg Speed" << fort::endr     
+    << "1" << "Ricciardo" << "1:25.945" << "47.362" << fort::endr 
+    << "2" << "Hamilton" << "1:26.373" << "35.02" << fort::endr   
+    << "3" << "Verstappen" << "1:26.469" << "29.78" << fort::endr;
+                                                                  
+std::cout << table.to_string() << std::endl;                      
+``` 
+Output:
+```text
++---+------------+----------+-----------+
+| N | Driver     | Time     | Avg Speed |
++---+------------+----------+-----------+
+| 1 | Ricciardo  | 1:25.945 | 222.128   |
+| 2 | Hamilton   | 1:26.373 | 221.027   |
+| 3 | Verstappen | 1:26.469 | 220.782   |
++---+------------+----------+-----------+
+```
+
+### operator[]
+ This operator ([]) provides an ability to directly change content of a particular cell.
+```CPP
+fort::Table table;                                                                                   
+table << fort::header;                                                                               
+table[0][0] = "N"; table[0][1] = "Driver";     table[0][2] = "Time";     table[0][3] = "Avg Speed";  
+                                                                                                     
+table[1][0] = "1"; table[1][1] = "Ricciardo";  table[1][2] = "1:25.945"; table[1][3] = "47.362";     
+table[2][0] = "2"; table[2][1] = "Hamilton";   table[2][2] = "1:26.373"; table[2][3] = "35.02";      
+table[3][0] = "3"; table[3][1] = "Verstappen"; table[3][2] = "1:26.469"; table[3][3] = "29.78";      
+                                                                                                     
+std::cout << table.to_string() << std::endl;                                                                            
+``` 
+Output:
+```text
++---+------------+----------+-----------+
+| N | Driver     | Time     | Avg Speed |
++---+------------+----------+-----------+
+| 1 | Ricciardo  | 1:25.945 | 222.128   |
+| 2 | Hamilton   | 1:26.373 | 221.027   |
+| 3 | Verstappen | 1:26.469 | 220.782   |
++---+------------+----------+-----------+
+```
