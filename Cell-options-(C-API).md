@@ -25,20 +25,23 @@ ft_write_ln(table, "3", "Verstappen", "1:26.469", "220.782");
 /* Set right text alignment for cell(0, 1) */             
 ft_set_cell_option(table, 0, 1, FT_COPT_TEXT_ALIGN, FT_ALIGNED_RIGHT);       
 /* Set minimum cell width to 30 for cell(0, 1) */
-ft_set_cell_option(table, 0, 1, FT_COPT_MIN_WIDTH, 30);                      
+ft_set_cell_option(table, 0, 1, FT_COPT_MIN_WIDTH, 30);      
+/* Set left padding = 3 for all cells in the 3rd column */
+ft_set_cell_option(table, FT_ANY_ROW, 3, FT_COPT_LEFT_PADDING, 3);
+                
                                                                              
 printf("%s\n", ft_to_string(table));                                         
 ft_destroy_table(table);                                                     
 ```
 
 ```
-+---+------------------------------+----------+-----------+
-| N |                       Driver | Time     | Avg Speed |
-+---+------------------------------+----------+-----------+
-| 1 | Ricciardo                    | 1:25.945 | 222.128   |
-| 2 | Hamilton                     | 1:26.373 | 221.027   |
-| 3 | Verstappen                   | 1:26.469 | 220.782   |
-+---+------------------------------+----------+-----------+
++---+------------------------------+----------+-------------+
+| N |                       Driver | Time     |   Avg Speed |
++---+------------------------------+----------+-------------+
+| 1 | Ricciardo                    | 1:25.945 |   222.128   |
+| 2 | Hamilton                     | 1:26.373 |   221.027   |
+| 3 | Verstappen                   | 1:26.469 |   220.782   |
++---+------------------------------+----------+-------------+
 ```
 
 List of all possible cell options:
