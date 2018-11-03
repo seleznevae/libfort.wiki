@@ -1,5 +1,5 @@
 At each moment of time a **libfort** table has a current cell - cell to which data will be written in the next write operation.
-Functions **set_cur_cell** and **operator<<(fort::endr)** can be used to change current cell:
+Functions `set_cur_cell` and `operator<<(fort::endr)` can be used to change current cell:
 ```CPP
 /* Set current cell to the cell with coordinates (row, col) */
 void set_cur_cell(size_t row, size_t col)
@@ -11,7 +11,7 @@ There are a lot of functions that can be used to fill tables with data.
 All write functions are grouped in pairs (**_function_**, **_function_ln_**), where **function** writes data to a group of consecutive cells, **function_ln** does the same and moves _current-cell_ pointer to the first cell of the next row(line).
  
 ### operator <<
- This operator (<<) applied to a **libfort** table is known as insertion operator. It inserts string to the table cell. Internally **libfort** converts argument to a string using **std::stringstream**. If you want to insert argument of some custom type in a table you should overload **std::stringstream::operator<<**.
+ This operator (`<<`) applied to a **libfort** table is known as insertion operator. It inserts string to the table cell. Internally **libfort** converts argument to a string using `std::stringstream`. If you want to insert argument of some custom type in a table you should overload `std::stringstream::operator<<`.
 ```CPP
 fort::Table table;                                                
 table << fort::header                                             
@@ -34,7 +34,7 @@ Output:
 ```
 
 ### operator[]
- This operator ([]) provides an ability to directly change content of a particular cell.
+ This operator (`[]`) provides an ability to directly change content of a particular cell.
 ```CPP
 fort::Table table;                                                                                   
 table << fort::header;                                                                               
@@ -58,7 +58,7 @@ Output:
 ```
 
 ### write, write_ln
-**write, write_ln** write an arbitrary number of string arguments to the table cells.
+`write`, `write_ln` write an arbitrary number of string arguments to the table cells.
 ```CPP
 fort::Table table;                                       
 table << fort::header;                                   
@@ -83,7 +83,7 @@ Output:
 
 
 ### row_write, row_write_ln
-**row_write, row_write_ln** write data from a container determined by a pair of iterators.
+`row_write`, `row_write_ln` write data from a container determined by a pair of iterators.
 ```C++
 template <typename InputIt>
 bool row_write(InputIt first, InputIt last);
