@@ -1,3 +1,5 @@
+By default all cells created in **libfort** tables will have the same properties. So for example if you want your first row to be a header for your table you should explicitly specify corresponding properties.
+
 To change cell options one should use functions `ft_set_cell_option` and `ft_set_default_cell_option`:
 ```C
 /* Change cell options for all new tables */
