@@ -1,34 +1,36 @@
 **libfort** has a number of builtin border styles.
 To change border style of **libfort** tables one can use  **ft_set_default_border_style**, **ft_set_border_style** functions:
-```C
+```C++
 /* Change border style of all libfort tables that will be created */
-int ft_set_default_border_style(const struct ft_border_style *style);
-/* Change border style of a particular table */
-int ft_set_border_style(ft_table_t *table, const struct ft_border_style *style);
+bool set_default_border_style(struct ft_border_style *style);
+/* Change border style of the current table */
+bool set_border_style(struct ft_border_style *style);
 ```
 
 Here is a simple example of creating table and setting border style:
 
-```C
-ft_table_t *table = ft_create_table();   
-/* Set border style */
-ft_set_border_style(table, FT_BASIC_STYLE);
-                                       
-ft_set_cell_option(table, FT_ANY_ROW, 0, FT_COPT_TEXT_ALIGN, FT_ALIGNED_CENTER);
-ft_set_cell_option(table, FT_ANY_ROW, 1, FT_COPT_TEXT_ALIGN, FT_ALIGNED_LEFT);  
-                                                                                
-ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);   
-ft_write_ln(table, "Rank", "Title", "Year", "Rating");                          
-                                                                                
-ft_write_ln(table, "1", "The Shawshank Redemption", "1994", "9.5");             
-ft_write_ln(table, "2", "12 Angry Men", "1957", "8.8");                         
-ft_write_ln(table, "3", "It's a Wonderful Life", "1946", "8.6");                
-ft_add_separator(table);                                                        
-ft_write_ln(table, "4", "2001: A Space Odyssey", "1968", "8.5");                
-ft_write_ln(table, "5", "Blade Runner", "1982", "8.1");   
-
-printf("%s\n", ft_to_string(table));
-ft_destroy_table(table);                   
+```C++
+fort::Table table;                                                       
+/* Set table border style */                                             
+table.set_border_style(FT_BASIC_STYLE);                                  
+                                                                         
+// Fill table with data                                                  
+table << fort::header                                                    
+    << "Rank" << "Title" << "Year" << "Rating" << fort::endr             
+    << "1" << "The Shawshank Redemption" << "1994" << "9.5" << fort::endr
+    << "2" << "12 Angry Men" << "1957" << "8.8" << fort::endr            
+    << "3" << "It's a Wonderful Life" << "1946" << "8.6" << fort::endr   
+    << fort::separator                                                   
+    << "4" << "2001: A Space Odyssey" << "1968" << "8.5" << fort::endr   
+    << "5" << "Blade Runner" << "1982" << "8.1" << fort::endr            
+    << fort::endr;                                                       
+                                                                         
+using fort::CellOption;                                                  
+using fort::TableOption;                                                 
+table.set_cell_text_align(FT_ANY_ROW, 0, fort::TextAlign::Center);       
+table.set_cell_text_align(FT_ANY_ROW, 1, fort::TextAlign::Left);         
+                                                                         
+std::cout << table.to_string() << std::endl;                                      
 ```
 Output:
 ```text
