@@ -1,4 +1,4 @@
-*libfort* has a number of builtin border styles.
+**libfort** has a number of builtin border styles.
 To change border style of **libfort** tables one can use 
 ```C
 /* Change border style of all libfort tables that will be created */
