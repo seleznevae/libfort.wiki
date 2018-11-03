@@ -37,7 +37,7 @@ Output:
 +---+------------+----------+-----------+
 ```
 
-To copy table and all its internal data use **ft_copy_table**:
+To copy table and all its internal data use `ft_copy_table`:
 ```C
 ft_table_t *ft_copy_table(ft_table_t *table);
 ```
