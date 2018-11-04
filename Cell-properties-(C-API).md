@@ -7,7 +7,7 @@ int ft_set_default_cell_prop(uint32_t property, int value);
 /* Change cell properties for the particular table */
 int ft_set_cell_prop(ft_table_t *table, size_t row, size_t col, uint32_t property, int value);
 ```
-To change cell options for all cells in the row, in the column or for the entire table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
+To change cell properties for all cells in the row, in the column or for the entire table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
 
 | Example                                                               | Use case                                 |
 | --------------------------------------------------------------------- |:-----------------------------------------|
@@ -25,7 +25,7 @@ ft_write_ln(table, "1", "Ricciardo", "1:25.945", "222.128");
 ft_write_ln(table, "2", "Hamilton", "1:26.373", "221.027");                  
 ft_write_ln(table, "3", "Verstappen", "1:26.469", "220.782");   
 /* Set right text alignment for cell(0, 1) */             
-ft_set_cell_option(table, 0, 1, FT_CPROP_TEXT_ALIGN, FT_ALIGNED_RIGHT);       
+ft_set_cell_prop(table, 0, 1, FT_CPROP_TEXT_ALIGN, FT_ALIGNED_RIGHT);       
 /* Set minimum cell width to 30 for cell(0, 1) */
 ft_set_cell_prop(table, 0, 1, FT_CPROP_MIN_WIDTH, 30);      
 /* Set left padding = 3 for all cells in the 3rd column */
