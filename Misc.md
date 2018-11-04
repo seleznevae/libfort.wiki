@@ -1,4 +1,6 @@
 - [Row separators](#row-separators)
+- [Cell span](#cell-span)
+
 ## Row separators
 Explicit row separators are useful in styles without horizontal borders between rows to emphasize content. To add row separator use function `ft_add_separator`:
 ```C
@@ -26,4 +28,12 @@ Output:
 +---+------------+----------+---------+
 | 3 | Verstappen | 1:26.469 | 220.782 |
 +---+------------+----------+---------+
+```
+
+
+## Cell span
+Cells can span two or more columns. To specify cell span use `ft_set_cell_span`:
+```C
+/* Set horizontal span for cell (row, col) */
+int ft_set_cell_span(ft_table_t *table, size_t row, size_t col, size_t hor_span);
 ```
