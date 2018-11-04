@@ -13,3 +13,31 @@ bool set_cell_right_padding(size_t row, size_t col, unsigned value);
 bool set_cell_empty_str_height(size_t row, size_t col, unsigned value);
 bool set_cell_row_type(size_t row, size_t col, enum RowType value);
 ```
+
+```C++
+fort::Table table;                                                        
+// Fill table with data                                                   
+table << fort::header                                                     
+    << "Rank" << "Title" << "Year" << "Rating" << fort::endr              
+    << "1" << "The Shawshank Redemption" << "1994" << "9.5" << fort::endr 
+    << "2" << "12 Angry Men" << "1957" << "8.8" << fort::endr             
+    << "3" << "It's a Wonderful Life" << "1946" << "8.6" << fort::endr    
+    << fort::endr;                                                        
+                                                                          
+table.set_cell_min_width(0, 0, 20);                                       
+table.set_cell_text_align(FT_ANY_ROW, 1, fort::TextAlign::Center);        
+table.set_cell_left_padding(3, 3, 15);                                    
+                                                                          
+std::cout << table.to_string() << std::endl;                              
+```
+
+
+```C++
++--------------------+--------------------------+------+-------------------+
+| Rank               |          Title           | Year | Rating            |
++--------------------+--------------------------+------+-------------------+
+| 1                  | The Shawshank Redemption | 1994 | 9.5               |
+| 2                  |       12 Angry Men       | 1957 | 8.8               |
+| 3                  |  It's a Wonderful Life   | 1946 |               8.6 |
++--------------------+--------------------------+------+-------------------+
+```
