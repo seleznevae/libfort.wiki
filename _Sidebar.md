@@ -6,5 +6,6 @@
   - [Border styles](https://github.com/seleznevae/libfort/wiki/Border-styles-(C-API))
   - [Misc](https://github.com/seleznevae/libfort/wiki/Misc)
 - C++ API
+  - [Table life cycle](https://github.com/seleznevae/libfort/wiki/Table-life-cycle-(CPP-API))
   - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data-(CPP-API))
   - [Border styles](https://github.com/seleznevae/libfort/wiki/Border-styles-(CPP-API))
