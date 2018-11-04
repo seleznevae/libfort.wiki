@@ -1,6 +1,6 @@
 
 ## Cell properties
-By default all cells created in **libfort** tables will have the same properties. So for example if you want your first row to be a header for your table you should explicitly specify corresponding options.
+By default all cells created in **libfort** tables will have the same properties. 
 
 To change cell properties one should use functions `set_cell_{property_name}`:
 ```C++
