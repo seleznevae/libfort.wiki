@@ -1,6 +1,6 @@
 - [Change border style](#change-border-style) 
-- [Built-in border styles](#built-in-border-styles) 
 - [Custom border styles](#custom-border-styles) 
+- [Built-in border styles](#built-in-border-styles) 
 
 ## Change border style
 **libfort** has a number of built-in border styles.
@@ -73,7 +73,47 @@ Output:
 
 
 ## Custom border styles
-`ft_set_default_border_style`, `ft_set_border_style` can be used 
+`ft_set_default_border_style`, `ft_set_border_style` can be used to set custom border styles:
+```C
+ft_table_t *table = ft_create_table();                                            
+ft_set_cell_prop(table, 0, FT_ANY_COLUMN, FT_CPROP_ROW_TYPE, FT_ROW_HEADER);      
+ft_write_ln(table, "N", "Driver", "Time", "Avg Speed");                           
+                                                                                  
+ft_write_ln(table, "1", "Ricciardo", "1:25.945", "222.128");                      
+ft_write_ln(table, "2", "Hamilton", "1:26.373", "221.027");                       
+ft_write_ln(table, "3", "Verstappen", "1:26.469", "220.782");                     
+                                                                                  
+/* Set custom border style */                                                     
+struct ft_border_chars border;                                                    
+border.top_border_ch = "^";                                                       
+border.separator_ch  = "=";                                                       
+border.bottom_border_ch  = "v";                                                   
+border.side_border_ch  = "|";                                                     
+border.out_intersect_ch  = "x";                                                   
+border.in_intersect_ch  = "x";                                                    
+                                                                                  
+struct ft_border_style border_style;                                              
+memcpy(&border_style.border_chs, &border, sizeof(struct ft_border_chars));        
+memcpy(&border_style.header_border_chs, &border, sizeof(struct ft_border_chars)); 
+border_style.hor_separator_char = "e";                                            
+ft_set_border_style(table, &border_style);                                        
+                                                                                  
+printf("%s\n", ft_to_string(table));                                              
+ft_destroy_table(table);                                                          
+```
+
+Output:
+```
+x^^^x^^^^^^^^^^^^x^^^^^^^^^^x^^^^^^^^^^^x
+| N | Driver     | Time     | Avg Speed |
+x===x============x==========x===========x
+| 1 | Ricciardo  | 1:25.945 | 222.128   |
+x===x============x==========x===========x
+| 2 | Hamilton   | 1:26.373 | 221.027   |
+x===x============x==========x===========x
+| 3 | Verstappen | 1:26.469 | 220.782   |
+xvvvxvvvvvvvvvvvvxvvvvvvvvvvxvvvvvvvvvvvx
+```
 
 
 
