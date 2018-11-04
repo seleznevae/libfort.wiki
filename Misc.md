@@ -1,0 +1,29 @@
+- [Row separators](#row-separators)
+## Row separators
+Explicit row separators are useful in styles without horizontal borders between rows to emphasize content. To add row separator use function `ft_add_separator`:
+```C
+int ft_add_separator(ft_table_t *table);
+```
+
+Example:
+```C
+ft_table_t *table = ft_create_table();                                        
+                                                                       
+ft_write_ln(table, "1", "Ricciardo", "1:25.945", "222.128");                  
+ft_write_ln(table, "2", "Hamilton", "1:26.373", "221.027");                   
+ft_add_separator(table);                                                      
+ft_write_ln(table, "3", "Verstappen", "1:26.469", "220.782");                 
+                                                                              
+printf("%s\n", ft_to_string(table));                                          
+ft_destroy_table(table);                                                      
+```
+
+Output:
+```
++---+------------+----------+---------+
+| 1 | Ricciardo  | 1:25.945 | 222.128 |
+| 2 | Hamilton   | 1:26.373 | 221.027 |
++---+------------+----------+---------+
+| 3 | Verstappen | 1:26.469 | 220.782 |
++---+------------+----------+---------+
+```
