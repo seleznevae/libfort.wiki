@@ -14,6 +14,15 @@ bool set_cell_empty_str_height(size_t row, size_t col, unsigned value);
 bool set_cell_row_type(size_t row, size_t col, enum RowType value);
 ```
 
+To change cell properties for all cells in the row, in the column or for the entire table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
+
+| Example                                                               | Use case                                 |
+| --------------------------------------------------------------------- |:-----------------------------------------|
+| `ft_set_cell_prop(table, row, FT_ANY_COLUMN, property, value)`        | Set property for all cells in the row    |
+| `ft_set_cell_prop(table, FT_ANY_ROW, col, property, value)`           | Set property for all cells in the column |
+| `ft_set_cell_prop(table, FT_ANY_ROW, FT_ANY_COLUMN, property, value)` | Set property for all cells in the table  |
+
+
 Example:
 ```C++
 fort::Table table;                                                        
