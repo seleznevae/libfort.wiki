@@ -2,7 +2,7 @@
 - [C API](https://github.com/seleznevae/libfort/wiki/Table-lifecycle)
   - [Table life cycle](https://github.com/seleznevae/libfort/wiki/Table-life-cycle)
   - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data-(C-API))
-  - [Cell options](https://github.com/seleznevae/libfort/wiki/Cell-options-(C-API))
+  - [Cell properties](https://github.com/seleznevae/libfort/wiki/Cell-properties-(C-API))
   - [Border styles](https://github.com/seleznevae/libfort/wiki/Border-styles-(C-API))
 - C++ API
   - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data-(CPP-API))
