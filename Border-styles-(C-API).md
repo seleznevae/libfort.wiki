@@ -1,5 +1,6 @@
 - [Change border style](#change-border-style) 
 - [Built-in border styles](#built-in-border-styles) 
+- [Custom border styles](#custom-border-styles) 
 
 ## Change border style
 **libfort** has a number of built-in border styles.
@@ -9,6 +10,27 @@ To change border style of **libfort** tables one can use  `ft_set_default_border
 int ft_set_default_border_style(const struct ft_border_style *style);
 /* Change border style of a particular table */
 int ft_set_border_style(ft_table_t *table, const struct ft_border_style *style);
+
+/**
+ * Structure describing border appearance.
+ */
+struct ft_border_chars {
+    const char *top_border_ch;
+    const char *separator_ch;
+    const char *bottom_border_ch;
+    const char *side_border_ch;
+    const char *out_intersect_ch;
+    const char *in_intersect_ch;
+};
+
+/**
+ * Structure describing border style.
+ */
+struct ft_border_style {
+    struct ft_border_chars border_chs;
+    struct ft_border_chars header_border_chs;
+    const char *hor_separator_char;
+};
 ```
 
 Here is a simple example of creating table and setting border style:
@@ -47,6 +69,13 @@ Output:
 |  5   | Blade Runner             | 1982 | 8.1    |
 +------+--------------------------+------+--------+
 ```
+
+
+
+## Custom border styles
+`ft_set_default_border_style`, `ft_set_border_style` can be used 
+
+
 
 ## Built-in border styles
 
@@ -249,3 +278,4 @@ Output:
 ▌  5   ┃ Blade Runner             ┃ 1982 ┃ 8.1    ▐
 ▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟
 ```
+
