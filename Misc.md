@@ -1,5 +1,6 @@
 - [Row separators](#row-separators)
 - [Cell span](#cell-span)
+- [Custom memory allocators](#custom-memory-allocators)
 
 ## Row separators
 Explicit row separators are useful in styles without horizontal borders between rows to emphasize content. To add row separator use function `ft_add_separator`:
@@ -67,4 +68,10 @@ Output:
 ╟────────┴───────────┼────────────────────────────────────────────╢
 ║ Summary            │ Sed tempor est eget odio varius dignissim. ║
 ╚════════════════════╧════════════════════════════════════════════╝
+```
+
+## Custom memory allocators
+**libfort** actively uses memory allocation functions (by default standard `malloc`, `free` ...). If your application uses custom memory allocators you can provide appropriate functions to **libfort**:
+```C
+void ft_set_memory_funcs(void *(*f_malloc)(size_t size), void (*f_free)(void *ptr));
 ```
