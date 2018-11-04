@@ -1,5 +1,5 @@
 - [Home](https://github.com/seleznevae/libfort/wiki)
-- [C API](https://github.com/seleznevae/libfort/wiki/Table-lifecycle)
+- [C API](https://github.com/seleznevae/libfort/wiki/Table-life-cycle)
   - [Table life cycle](https://github.com/seleznevae/libfort/wiki/Table-life-cycle)
   - [Filling tables with data](https://github.com/seleznevae/libfort/wiki/Filling-tables-with-data-(C-API))
   - [Cell and table properties](https://github.com/seleznevae/libfort/wiki/Cell--and-table-properties-(C-API))
