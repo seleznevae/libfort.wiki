@@ -93,7 +93,7 @@ List of all possible table properties:
 | FT_TPROP_RIGHT_MARGIN     | Right margin  | Non negative int  |
 | FT_TPROP_BOTTOM_MARGIN    | Bottom margin | Non negative int  |
 
-Table margin are used during converting to string representation:
+Table margins are used during conversion to string representation:
 ```
    M        ^                  M    
  L a        |  Top margin    R a  
