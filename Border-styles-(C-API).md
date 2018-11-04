@@ -33,7 +33,7 @@ struct ft_border_style {
 };
 ```
 
-Here is a simple example of creating table and setting border style:
+Here is a simple example of creating table and setting built-in border style:
 
 ```C
 ft_table_t *table = ft_create_table();   
