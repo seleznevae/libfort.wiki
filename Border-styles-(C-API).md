@@ -1,4 +1,8 @@
-**libfort** has a number of builtin border styles.
+- [Change border style](#change-border-style) 
+- [Built-in border styles](#built-in-border-styles) 
+
+## Change border style
+**libfort** has a number of built-in border styles.
 To change border style of **libfort** tables one can use  `ft_set_default_border_style`, `ft_set_border_style` functions:
 ```C
 /* Change border style of all libfort tables that will be created */
@@ -43,6 +47,8 @@ Output:
 |  5   | Blade Runner             | 1982 | 8.1    |
 +------+--------------------------+------+--------+
 ```
+
+## Built-in border styles
 
 ## FT_BASIC_STYLE
 ```text
