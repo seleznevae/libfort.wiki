@@ -1,3 +1,7 @@
+- [Cell properties](#cell-properties)
+- [Table properties](#table-properties)
+
+## Cell properties
 By default all cells created in **libfort** tables will have the same properties. So for example if you want your first row to be a header for your table you should explicitly specify corresponding options.
 
 To change cell properties one should use functions `ft_set_cell_prop` and `ft_set_default_cell_prop`:
@@ -70,5 +74,37 @@ enum ft_row_type {
     FT_ROW_COMMON = 0,      /**< Common row */
     FT_ROW_HEADER           /**< Header row */
 };
+```
+
+## Table properties
+To change table properties use functions `ft_set_tbl_prop` and `ft_set_default_tbl_prop`:
+```C
+/* Change table properties for all new tables */
+int ft_set_default_tbl_prop(uint32_t property, int value);
+/* Change table properties for the particular table */
+int ft_set_tbl_prop(ft_table_t *table, uint32_t property, int value);
+```
+List of all possible table properties:
+
+| Property                  | Description   | Possible values   |
+| ------------------------- |---------------| ------------------|
+| FT_TPROP_LEFT_MARGIN      | Left margin   | Non negative int  |
+| FT_TPROP_TOP_MARGIN       | Top margin    | Non negative int  |
+| FT_TPROP_RIGHT_MARGIN     | Right margin  | Non negative int  |
+| FT_TPROP_BOTTOM_MARGIN    | Bottom margin | Non negative int  |
+
+Table margin are used during converting to string representation:
+```
+   M        ^                  M    
+ L a        |  Top margin    R a  
+ e r        v                i r
+ f g   ╔═══════╤════════╗    g g
+ t i   ║ Cell  │ Cell   ║    h i
+   n   ╠═══════╪════════╣    t n
+<----->║ Cell  │ Cell   ║<------------>
+       ╚═══════╧════════╝
+            ^
+            |  Bottom margin
+            v
 ```
 
