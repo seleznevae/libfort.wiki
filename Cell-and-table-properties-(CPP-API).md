@@ -14,6 +14,7 @@ bool set_cell_empty_str_height(size_t row, size_t col, unsigned value);
 bool set_cell_row_type(size_t row, size_t col, enum RowType value);
 ```
 
+Example:
 ```C++
 fort::Table table;                                                        
 // Fill table with data                                                   
@@ -31,7 +32,7 @@ table.set_cell_left_padding(3, 3, 15);
 std::cout << table.to_string() << std::endl;                              
 ```
 
-
+Output:
 ```C++
 +--------------------+--------------------------+------+-------------------+
 | Rank               |          Title           | Year | Rating            |
