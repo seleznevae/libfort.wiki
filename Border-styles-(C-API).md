@@ -14,10 +14,10 @@ ft_table_t *table = ft_create_table();
 /* Set border style */
 ft_set_border_style(table, FT_BASIC_STYLE);
                                        
-ft_set_cell_option(table, FT_ANY_ROW, 0, FT_COPT_TEXT_ALIGN, FT_ALIGNED_CENTER);
-ft_set_cell_option(table, FT_ANY_ROW, 1, FT_COPT_TEXT_ALIGN, FT_ALIGNED_LEFT);  
+ft_set_cell_prop(table, FT_ANY_ROW, 0, FT_CPROP_TEXT_ALIGN, FT_ALIGNED_CENTER);
+ft_set_cell_prop(table, FT_ANY_ROW, 1, FT_CPROP_TEXT_ALIGN, FT_ALIGNED_LEFT);  
                                                                                 
-ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);   
+ft_set_cell_prop(table, 0, FT_ANY_COLUMN, FT_CPROP_ROW_TYPE, FT_ROW_HEADER);   
 ft_write_ln(table, "Rank", "Title", "Year", "Rating");                          
                                                                                 
 ft_write_ln(table, "1", "The Shawshank Redemption", "1994", "9.5");             
