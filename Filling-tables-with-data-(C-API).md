@@ -14,7 +14,7 @@ All write functions are grouped in pairs (**_function_**, **_function_ln_**), wh
 `ft_write`, `ft_write_ln` macros can be used to write an arbitrary number of strings to the table cells.
 ```C
     ft_table_t *table = ft_create_table();
-    ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);
+    ft_set_cell_prop(table, 0, FT_ANY_COLUMN, FT_CPROP_ROW_TYPE, FT_ROW_HEADER);
     ft_write_ln(table, "N", "Driver", "Time", "Avg Speed");
 
     ft_write_ln(table, "1", "Ricciardo", "1:25.945", "222.128");
@@ -44,7 +44,7 @@ int ft_printf_ln(ft_table_t *table, const char *fmt, ...);
  By default vertical line character '|' in the format string is treated as a cell separator.
 ```C
     ft_table_t *table = ft_create_table();
-    ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);
+    ft_set_cell_prop(table, 0, FT_ANY_COLUMN, FT_CPROP_ROW_TYPE, FT_ROW_HEADER);
     ft_write_ln(table, "N", "Driver", "Time", "Avg Speed");
 
     ft_printf_ln(table, "%d|%s|%s|%7.3f", 1, "Ricciardo", "1:25.945", 222.128);
@@ -73,7 +73,7 @@ int ft_row_write_ln(ft_table_t *table, size_t cols, const char *row_cells[]);
 ```
 ```C
 ft_table_t *table = ft_create_table();                                        
-ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER); 
+ft_set_cell_prop(table, 0, FT_ANY_COLUMN, FT_CPROP_ROW_TYPE, FT_ROW_HEADER); 
                                                                               
 const char *header[] = {"N", "Driver", "Time", "Avg Speed"};                  
                                                                               
@@ -109,7 +109,7 @@ int ft_table_write_ln(ft_table_t *table, size_t rows, size_t cols, const char *t
 
 ```C
 ft_table_t *table = ft_create_table();                                       
-ft_set_cell_option(table, 0, FT_ANY_COLUMN, FT_COPT_ROW_TYPE, FT_ROW_HEADER);
+ft_set_cell_prop(table, 0, FT_ANY_COLUMN, FT_CPROP_ROW_TYPE, FT_ROW_HEADER);
                                                                              
 const char *data[4][4] = {                                                   
     {"N", "Driver", "Time", "Avg Speed"},                                    
