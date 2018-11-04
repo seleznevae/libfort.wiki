@@ -6,6 +6,7 @@ The common **libfort table** life cycle:
 
 All resources allocated during table lifetime will be automatically freed in destructor.
 
+Example:
 ```CPP
 fort::Table table;                                                
 table << fort::header                                             
@@ -17,6 +18,7 @@ table << fort::header
 std::cout << table.to_string() << std::endl;                      
 ```
 
+Output:
 ```
 +---+------------+----------+-----------+
 | N | Driver     | Time     | Avg Speed |
