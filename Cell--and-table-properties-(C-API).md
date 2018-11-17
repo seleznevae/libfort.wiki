@@ -61,6 +61,11 @@ List of all possible cell properties:
 | FT_CPROP_LEFT_PADDING     | Left padding for cell content  | Non negative int        |
 | FT_CPROP_EMPTY_STR_HEIGHT | Right padding for cell content | Non negative int        |
 | FT_CPROP_ROW_TYPE         | Row type                       | `enum ft_row_type`      |
+| FT_CPROP_CONT_FG_COLOR    | Content foreground color       | `enum ft_color`         |
+| FT_CPROP_CELL_BG_COLOR    | Cell background color          | `enum ft_color`         |
+| FT_CPROP_CONT_BG_COLOR    | Content background color       | `enum ft_color`         |
+| FT_CPROP_CELL_TEXT_STYLE  | Cell text style                | `enum ft_text_style`    |
+| FT_CPROP_CONT_TEXT_STYLE  | Content text style             | `enum ft_text_style`    |
 
 where
 ```C
@@ -73,6 +78,37 @@ enum ft_text_alignment {
 enum ft_row_type {
     FT_ROW_COMMON = 0,      /**< Common row */
     FT_ROW_HEADER           /**< Header row */
+};
+
+enum ft_color {
+    FT_COLOR_DEFAULT        = 0,
+    FT_COLOR_BLACK          = 1,
+    FT_COLOR_RED            = 2,
+    FT_COLOR_GREEN          = 3,
+    FT_COLOR_YELLOW         = 4,
+    FT_COLOR_BLUE           = 5,
+    FT_COLOR_MAGENTA        = 6,
+    FT_COLOR_CYAN           = 7,
+    FT_COLOR_LIGHT_GRAY     = 8,
+    FT_COLOR_DARK_GRAY      = 9,
+    FT_COLOR_LIGHT_RED      = 10,
+    FT_COLOR_LIGHT_GREEN    = 11,
+    FT_COLOR_LIGHT_YELLOW   = 12,
+    FT_COLOR_LIGHT_BLUE     = 13,
+    FT_COLOR_LIGHT_MAGENTA  = 15,
+    FT_COLOR_LIGHT_CYAN     = 16,
+    FT_COLOR_LIGHT_WHYTE    = 17
+};
+
+enum ft_text_style {
+    FT_TSTYLE_DEFAULT    = (1U << 0),
+    FT_TSTYLE_BOLD       = (1U << 1),
+    FT_TSTYLE_DIM        = (1U << 2),
+    FT_TSTYLE_ITALIC     = (1U << 3),
+    FT_TSTYLE_UNDERLINED = (1U << 4),
+    FT_TSTYLE_BLINK      = (1U << 5),
+    FT_TSTYLE_INVERTED   = (1U << 6),
+    FT_TSTYLE_HIDDEN     = (1U << 7)
 };
 ```
 
