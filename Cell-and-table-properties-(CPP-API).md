@@ -25,7 +25,7 @@ To change cell properties for all cells in the row, in the column or for the ent
 
 Example:
 ```C++
-fort::Table table;                                                        
+fort::table table;                                                        
 // Fill table with data                                                   
 table << fort::header                                                     
     << "Rank" << "Title" << "Year" << "Rating" << fort::endr              
@@ -34,9 +34,9 @@ table << fort::header
     << "3" << "It's a Wonderful Life" << "1946" << "8.6" << fort::endr    
     << fort::endr;                                                        
                                                                           
-table.set_cell_min_width(0, 0, 20);                                       
-table.set_cell_text_align(FT_ANY_ROW, 1, fort::TextAlign::Center);        
-table.set_cell_left_padding(3, 3, 15);                                    
+table[0][0].set_cell_min_width(20);                                      
+table.column(1).set_cell_text_align(fort::text_align::center);        
+table[3][3].set_cell_left_padding(15);                                   
                                                                           
 std::cout << table.to_string() << std::endl;                              
 ```
