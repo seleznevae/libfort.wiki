@@ -13,7 +13,7 @@ All write functions are grouped in pairs (**_function_**, **_function_ln_**), wh
 ### operator <<
  This operator (`<<`) applied to a **libfort** table is known as insertion operator. It inserts string to the table cell. Internally **libfort** converts argument to a string using `std::stringstream`. If you want to insert argument of some custom type in a table you should overload `std::stringstream::operator<<`.
 ```CPP
-fort::Table table;                                                
+fort::table table;                                                
 table << fort::header                                             
     << "N" << "Driver" << "Time" << "Avg Speed" << fort::endr     
     << "1" << "Ricciardo" << "1:25.945" << "47.362" << fort::endr 
@@ -36,7 +36,7 @@ Output:
 ### operator[]
  This operator (`[]`) provides an ability to directly change content of a particular cell.
 ```CPP
-fort::Table table;                                                                                   
+fort::table table;                                                                                   
 table << fort::header;                                                                               
 table[0][0] = "N"; table[0][1] = "Driver";     table[0][2] = "Time";     table[0][3] = "Avg Speed";  
                                                                                                      
@@ -60,7 +60,7 @@ Output:
 ### write, write_ln
 `write`, `write_ln` write an arbitrary number of string arguments to the table cells.
 ```CPP
-fort::Table table;                                       
+fort::table table;                                       
 table << fort::header;                                   
 table.write_ln("N", "Driver", "Time", "Avg Speed");      
 table.write_ln("1", "Ricciardo", "1:25.945", "47.362");  
@@ -91,7 +91,7 @@ template <typename InputIt>
 bool row_write_ln(InputIt first, InputIt last);
 ```
 ```C++
-fort::Table table;                                                                  
+fort::table table;                                                                  
 table << fort::header;                                                              
 std::vector<std::string> header = {"N", "Driver", "Time", "Avg Speed"};             
 std::list<std::string> line_1 = {"1", "Ricciardo", "1:25.945", "47.362"};           
