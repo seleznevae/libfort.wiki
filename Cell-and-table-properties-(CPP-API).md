@@ -19,16 +19,25 @@ bool set_cell_cell_text_style(enum fort::text_style value);
 bool set_cell_content_text_style(enum fort::text_style value);
 ```
 
-To change cell properties for all cells in the row, in the column or for the entire table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
+Properties can be set as default (for all cells in tables that will be created in the future),
+for all cells of the specified table, for cells in the particular row of the specified table, for cells in the particular column of the specified table and for the particular cell of the specified table.
+These examples illustrate it:
+```C++
+// Set top padding = 2 for all cells in all tables that will be later created
+fort::table::default_props().set_cell_top_padding(2);
 
-| Example                                                               | Use case                                 |
-| --------------------------------------------------------------------- |:-----------------------------------------|
-| `ft_set_cell_prop(table, row, FT_ANY_COLUMN, property, value)`        | Set property for all cells in the row    |
-| `ft_set_cell_prop(table, FT_ANY_ROW, col, property, value)`           | Set property for all cells in the column |
-| `ft_set_cell_prop(table, FT_ANY_ROW, FT_ANY_COLUMN, property, value)` | Set property for all cells in the table  |
+// Set row type for all cells in row 2
+table.row(2).set_cell_row_type(fort::row_type::header);
+
+// Set text alignment for all cells in column 1
+table.column(1).set_cell_text_align(fort::text_align::center);
+
+// Set min width of the cell(0,0)
+table[0][0].set_cell_min_width(20);
+```
 
 
-Example:
+Here is a simple complete example:
 ```C++
 fort::table table;                                                        
 // Fill table with data                                                   
