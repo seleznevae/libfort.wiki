@@ -10,7 +10,7 @@ bool set_border_style(struct ft_border_style *style);
 Here is a simple example of creating table and setting border style:
 
 ```C++
-fort::Table table;                                                       
+fort::table table;                                                       
 /* Set table border style */                                             
 table.set_border_style(FT_BASIC_STYLE);                                  
                                                                          
@@ -25,8 +25,8 @@ table << fort::header
     << "5" << "Blade Runner" << "1982" << "8.1" << fort::endr            
     << fort::endr;                                                       
                                                                          
-table.set_cell_text_align(FT_ANY_ROW, 0, fort::TextAlign::Center);       
-table.set_cell_text_align(FT_ANY_ROW, 1, fort::TextAlign::Left);         
+table.column(0).set_cell_text_align(fort::text_align::center);
+table.column(1).set_cell_text_align(fort::text_align::left);   
                                                                          
 std::cout << table.to_string() << std::endl;                                      
 ```
