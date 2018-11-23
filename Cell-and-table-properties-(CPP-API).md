@@ -5,13 +5,18 @@ By default all cells created in **libfort** tables will have the same properties
 To change cell properties one should use functions `set_cell_{property_name}`:
 ```C++
 bool set_cell_min_width(unsigned value);
-bool set_cell_text_align(enum text_align value);
+bool set_cell_text_align(enum fort::text_align value);
 bool set_cell_top_padding(unsigned value);
 bool set_cell_bottom_padding(unsigned value);
 bool set_cell_left_padding(unsigned value);
 bool set_cell_right_padding(unsigned value);
 bool set_cell_empty_str_height(unsigned value);
-bool set_cell_row_type(enum row_type value);
+bool set_cell_row_type(enum fort::row_type value);
+bool set_cell_content_fg_color(enum fort::color value);
+bool set_cell_cell_bg_color(enum fort::color value);
+bool set_cell_content_bg_color(enum fort::color value);
+bool set_cell_cell_text_style(enum fort::text_style value);
+bool set_cell_content_text_style(enum fort::text_style value);
 ```
 
 To change cell properties for all cells in the row, in the column or for the entire table use macros `FT_ANY_COLUMN` and `FT_ANY_ROW`:
