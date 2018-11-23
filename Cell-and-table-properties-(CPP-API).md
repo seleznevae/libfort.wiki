@@ -21,6 +21,7 @@ bool set_cell_content_text_style(enum fort::text_style value);
 
 Properties can be set as default (for all cells in tables that will be created in the future),
 for all cells of the specified table, for cells in the particular row of the specified table, for cells in the particular column of the specified table and for the particular cell of the specified table.
+
 These examples illustrate it:
 ```C++
 // Set top padding = 2 for all cells in all tables that will be later created
