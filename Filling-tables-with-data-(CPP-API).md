@@ -82,13 +82,13 @@ Output:
 
 
 
-### row_write, row_write_ln
-`row_write`, `row_write_ln` write data from a container determined by a pair of iterators.
+### range_write, range_write_ln
+`range_write`, `range_write_ln` write data from a container determined by a pair of iterators.
 ```C++
 template <typename InputIt>
-bool row_write(InputIt first, InputIt last);
+bool range_write(InputIt first, InputIt last);
 template <typename InputIt>
-bool row_write_ln(InputIt first, InputIt last);
+bool range_write_ln(InputIt first, InputIt last);
 ```
 ```C++
 fort::table table;                                                                  
@@ -98,10 +98,10 @@ std::list<std::string> line_1 = {"1", "Ricciardo", "1:25.945", "47.362"};
 std::initializer_list<std::string> line_2 = {"2", "Hamilton", "1:26.373", "35.02"}; 
 std::deque<std::string> line_3 = {"3", "Verstappen", "1:26.469", "29.78"};          
                                                                                     
-table.row_write_ln(header.begin(), header.end());                                   
-table.row_write_ln(line_1.begin(), line_1.end());                                   
-table.row_write_ln(line_2.begin(), line_2.end());                                   
-table.row_write_ln(line_3.begin(), line_3.end());                                   
+table.range_write_ln(header.begin(), header.end());                                   
+table.range_write_ln(line_1.begin(), line_1.end());                                   
+table.range_write_ln(line_2.begin(), line_2.end());                                   
+table.range_write_ln(line_3.begin(), line_3.end());                                   
                                                                                     
 std::cout << table.to_string() << std::endl;                                        
 ```
