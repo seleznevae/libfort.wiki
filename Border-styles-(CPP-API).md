@@ -10,7 +10,7 @@ bool set_border_style(struct ft_border_style *style);
 Here is a simple example of creating table and setting border style:
 
 ```C++
-fort::table table;                                                       
+fort::char_table table;                                                       
 /* Set table border style */                                             
 table.set_border_style(FT_BASIC_STYLE);                                  
                                                                          
