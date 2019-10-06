@@ -40,7 +40,7 @@ table[0][0].set_cell_min_width(20);
 
 Here is a simple complete example:
 ```C++
-fort::table table;                                                        
+fort::char_table table;                                                        
 // Fill table with data                                                   
 table << fort::header                                                     
     << "Rank" << "Title" << "Year" << "Rating" << fort::endr              
